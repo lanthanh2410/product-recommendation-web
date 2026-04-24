@@ -1,0 +1,41 @@
+import pandas as pd
+import glob
+from google.colab import drive
+from mlxtend.frequent_patterns import fpgrowth, association_rules
+
+drive.mount('/content/drive')
+
+path = '/content/drive/MyDrive/DoAn_DataMining/'
+all_files = glob.glob(path + "Sales_*.csv")
+
+print(f"\n Đã tìm thấy {len(all_files)} file dữ liệu.")
+
+if len(all_files) == 0:
+    print(" LỖI: Không tìm thấy file. Kiểm tra xem tên thư mục có đúng chữ hoa/thường không.")
+else:
+    df_list = [pd.read_csv(f) for f in all_files]
+    df = pd.concat(df_list, axis=0, ignore_index=True)
+    print(f" Đã gộp thành công! Tổng cộng có {len(df)} dòng dữ liệu ban đầu.")
+
+    print(" Đang làm sạch dữ liệu và chạy thuật toán...")
+
+    df = df.dropna(how='all')
+    df = df[df['Order ID'] != 'Order ID']
+    df = df.dropna(subset=['Order ID', 'Product'])
+
+    basket = df.groupby('Order ID')['Product'].apply(list).reset_index()
+
+    basket_encoded = basket['Product'].str.join('|').str.get_dummies(sep='|')
+
+    frequent_itemsets = fpgrowth(basket_encoded, min_support=0.0005, use_colnames=True)
+    rules = association_rules(frequent_itemsets, metric="lift", min_threshold=0.5)
+
+    recommendation_rules = rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']].copy()
+    recommendation_rules['antecedents'] = recommendation_rules['antecedents'].apply(lambda x: ', '.join(list(x)))
+    recommendation_rules['consequents'] = recommendation_rules['consequents'].apply(lambda x: ', '.join(list(x)))
+
+    output_path = '/content/drive/MyDrive/DoAn_DataMining/tech_recommendation_rules.csv'
+    recommendation_rules.to_csv(output_path, index=False)
+
+    print(f" HOÀN THÀNH! Đã tìm ra {len(recommendation_rules)} quy luật mua sắm.")
+    print(f" File kết quả đã được lưu tự động vào Google Drive: {output_path}")

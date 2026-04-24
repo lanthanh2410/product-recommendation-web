@@ -1,0 +1,226 @@
+﻿@model List<WebGoiYMuaSam.Models.RecommendationRule>
+@{
+    ViewData["Title"] = "Trang Chủ";
+    var uniqueRules = Model.GroupBy(x => x.ProductA).Select(x => x.First()).ToList();
+}
+
+@functions {
+    public string GetImage(string productName)
+    {
+        if (productName == "iPhone") return "iphone.jpg";
+        if (productName == "Google Phone") return "google_phone.jpg";
+        if (productName == "Vareebadd Phone") return "vareebadd.jpg";
+        if (productName == "Apple Airpods Headphones") return "airpods.jpg";
+        if (productName == "Bose SoundSport Headphones") return "bose.jpg";
+        if (productName == "Wired Headphones") return "wired_headphones.jpg";
+        if (productName == "Lightning Charging Cable") return "lightning_cable.jpg";
+        if (productName == "USB-C Charging Cable") return "usbc_cable.jpg";
+        if (productName == "Macbook Pro Laptop") return "macbook.jpg";
+        if (productName == "ThinkPad Laptop") return "thinkpad.jpg";
+        if (productName == "20in Monitor") return "monitor_20.jpg";
+        if (productName == "27in 4K Gaming Monitor") return "monitor_27_4k.jpg";
+        if (productName == "27in FHD Monitor") return "monitor_27_fhd.jpg";
+        if (productName == "34in Ultrawide Monitor") return "monitor_34.jpg";
+        if (productName == "Flatscreen TV") return "tv.jpg";
+        if (productName == "AA Batteries (4-pack)") return "aa_batteries.jpg";
+        if (productName == "AAA Batteries (4-pack)") return "aaa_batteries.jpg";
+        if (productName == "LG Dryer") return "lg_dryer.jpg";
+        if (productName == "LG Washing Machine") return "lg_washer.jpg";
+        return "default.jpg";
+    }
+}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <div id="heroCarousel" class="carousel slide carousel-fade mb-5 rounded-4 shadow-sm overflow-hidden" data-bs-ride="carousel" style="border: 1px solid #ffccd5;">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="4000">
+                <div class="row align-items-center p-5" style="background: linear-gradient(135deg, #fff0f5 0%, #ffe0e6 100%); min-height: 400px;">
+                    <div class="col-lg-7 text-start" style="z-index: 2;">
+                        <span class="badge bg-white mb-3 px-3 py-2 shadow-sm" style="color: #ff6b81;">Sale Khủng 50%</span>
+                        <h1 class="display-4 fw-bold mb-3" style="color: #2d3436;">Công nghệ thông minh<br /><span style="color: #ff6b81;">Gợi ý chính xác</span></h1>
+                        <p class="lead text-muted mb-4">Hệ thống ứng dụng thuật toán FP-Growth mang đến những combo mua sắm tuyệt vời nhất.</p>
+                        <a href="#products" class="btn btn-lg rounded-pill px-4 fw-bold text-white shadow-sm" style="background-color: #ff6b81;">Khám phá ngay</a>
+                    </div>
+                    <div class="col-lg-5 text-center position-relative d-none d-lg-block">
+                        <div style="width: 300px; height: 300px; background: #ffb3c1; border-radius: 50%; filter: blur(60px); position: absolute; right: 20px; top: -20px; z-index: 1;"></div>
+                        <img src="~/images/hilu1.png" alt="SamSung" class="img-fluid slider-img" style="max-height: 280px; z-index: 2; position: relative;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="4000">
+                <div class="row align-items-center p-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #ffe0e6 100%); min-height: 400px;">
+                    <div class="col-lg-7 text-start" style="z-index: 2;">
+                        <span class="badge bg-white mb-3 px-3 py-2 shadow-sm" style="color: #ff6b81;">Hàng mới về</span>
+                        <h1 class="display-4 fw-bold mb-3" style="color: #2d3436;">Làm việc hiệu suất<br /><span style="color: #ff6b81;">Không gian đẳng cấp</span></h1>
+                        <p class="lead text-muted mb-4">Trang bị ngay những cỗ máy mạnh mẽ nhất để bứt phá giới hạn công việc của bạn.</p>
+                        <a href="/Home/Details?productName=Macbook Pro Laptop" class="btn btn-lg rounded-pill px-4 fw-bold text-white shadow-sm" style="background-color: #ff6b81;">Xem chi tiết</a>
+                    </div>
+                    <div class="col-lg-5 text-center position-relative d-none d-lg-block">
+                        <div style="width: 300px; height: 300px; background: #ffb3c1; border-radius: 50%; filter: blur(60px); position: absolute; right: 20px; top: -20px; z-index: 1;"></div>
+                        <img src="~/images/airpods.jpg" alt="Airpods" class="img-fluid slider-img" style="max-height: 250px; z-index: 2; position: relative;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="4000">
+                <div class="row align-items-center p-5" style="background: linear-gradient(135deg, #fff0f5 0%, #fdfbfb 100%); min-height: 400px;">
+                    <div class="col-lg-7 text-start" style="z-index: 2;">
+                        <span class="badge bg-white mb-3 px-3 py-2 shadow-sm" style="color: #ff6b81;">Âm thanh Hi-Res</span>
+                        <h1 class="display-4 fw-bold mb-3" style="color: #2d3436;">Đắm chìm không gian<br /><span style="color: #ff6b81;">Âm nhạc đỉnh cao</span></h1>
+                        <p class="lead text-muted mb-4">Trải nghiệm chất âm chân thực và sống động cùng các thiết bị âm thanh hàng đầu.</p>
+                        <a href="/Home/Details?productName=Bose SoundSport Headphones" class="btn btn-lg rounded-pill px-4 fw-bold text-white shadow-sm" style="background-color: #ff6b81;">Mua ngay hôm nay</a>
+                    </div>
+                    <div class="col-lg-5 text-center position-relative d-none d-lg-block">
+                        <div style="width: 300px; height: 300px; background: #ffb3c1; border-radius: 50%; filter: blur(60px); position: absolute; right: 20px; top: -20px; z-index: 1;"></div>
+                        <img src="~/images/bose.jpg" alt="Bose Headphones" class="img-fluid slider-img" style="max-height: 280px; z-index: 2; position: relative;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(50%) sepia(80%) saturate(300%) hue-rotate(300deg) brightness(90%) contrast(90%);"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(50%) sepia(80%) saturate(300%) hue-rotate(300deg) brightness(90%) contrast(90%);"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <div class="row" id="products">
+        <div class="col-lg-2 col-md-3 d-none d-md-block mb-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 100px;">
+                <h5 class="fw-bold mb-4" style="color: #2d3436;">Danh mục</h5>
+                <ul class="list-unstyled mb-4 sidebar-menu">
+                    <li class="mb-3"><a href="#" class="text-decoration-none fw-bold" style="color: #ff6b81;"> Tất cả sản phẩm</a></li>
+                    <li class="mb-3"><a href="#" class="text-decoration-none text-muted"> Điện thoại</a></li>
+                    <li class="mb-3"><a href="#" class="text-decoration-none text-muted"> Laptop & Màn hình</a></li>
+                    <li class="mb-3"><a href="#" class="text-decoration-none text-muted"> Phụ kiện âm thanh</a></li>
+                    <li class="mb-3"><a href="#" class="text-decoration-none text-muted"> Cáp sạc các loại</a></li>
+                    <li class="mb-3"><a href="#" class="text-decoration-none text-muted"> Đồ gia dụng</a></li>
+                </ul>
+
+                <hr class="text-muted opacity-25">
+                <h5 class="fw-bold mb-3 mt-4" style="color: #2d3436;">Bộ lọc giá</h5>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="number" class="form-control form-control-sm rounded-3" placeholder="Từ" />
+                    <span>-</span>
+                    <input type="number" class="form-control form-control-sm rounded-3" placeholder="Đến" />
+                </div>
+                <button class="btn btn-sm w-100 mt-3 rounded-pill fw-bold" style="background-color: #fff0f5; color: #ff6b81; border: 1px solid #ffccd5;">Lọc kết quả</button>
+            </div>
+        </div>
+
+        <div class="col-lg-10 col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold m-0" style="color: #2d3436;">Sản phẩm nổi bật</h4>
+                @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"] as string))
+                {
+                    <span class="badge bg-light text-dark p-2 rounded-pill border">Kết quả tìm kiếm cho: "@ViewData["CurrentFilter"]"</span>
+                }
+            </div>
+
+            <div class="row g-4">
+                @foreach (var rule in uniqueRules)
+                {
+                    <div class="col-xl-3 col-lg-4 col-sm-6">
+                        <div class="card h-100 border-0 shadow-sm custom-card bg-white position-relative">
+                            @if (rule.Lift > 1.2)
+                            {
+                                <span class="position-absolute top-0 start-0 m-3 badge rounded-pill shadow-sm" style="background-color: #ff4757; z-index: 10; font-size: 0.75rem;"> Bán chạy</span>
+                            }
+
+                            <div class="card-img-top d-flex align-items-center justify-content-center p-4" style="height: 220px; background: #fafafa; border-bottom: 1px solid #f1f2f6;">
+                                <img src="~/images/@GetImage(rule.ProductA)" alt="@rule.ProductA" class="product-img" />
+                            </div>
+
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="text-warning mb-2" style="font-size: 0.85rem;">★★★★★ <span class="text-muted small">(99+)</span></div>
+
+                                <h6 class="card-title fw-bold text-dark text-truncate mb-2" title="@rule.ProductA">@rule.ProductA</h6>
+
+                                <p class="fw-bold mb-3" style="color: #ff6b81; font-size: 1.1rem;">$@rule.Price</p>
+
+                                <a asp-action="Details" asp-route-productName="@rule.ProductA" class="stretched-link"></a>
+
+                                <div class="d-flex justify-content-between align-items-end mt-auto" style="position: relative; z-index: 2;">
+                                    <div>
+                                        <small class="text-muted d-block mb-1" style="font-size: 0.7rem;">Sức mạnh gợi ý</small>
+                                        <span class="badge rounded-pill border" style="background-color: #fff0f5; color: #ff6b81; border-color: #ffb3c1 !important;">Lift: @Math.Round(rule.Lift, 2)</span>
+                                    </div>
+                                    <div class="btn btn-sm btn-action rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: #fff0f5; color: #ff6b81;">
+                                        →
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-card {
+        border-radius: 16px;
+        transition: all 0.3s ease;
+    }
+
+        .custom-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(255, 107, 129, 0.15) !important;
+            border-color: #ffb3c1 !important;
+        }
+
+    .product-img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+
+    .custom-card:hover .product-img {
+        transform: scale(1.1);
+    }
+
+    .btn-action {
+        transition: all 0.2s;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .btn-action:hover {
+            background-color: #ff6b81 !important;
+            color: white !important;
+        }
+
+    .sidebar-menu a {
+        transition: 0.2s;
+    }
+
+        .sidebar-menu a:hover {
+            color: #ff6b81 !important;
+            padding-left: 8px;
+        }
+
+    .slider-img {
+        transition: transform 0.5s ease;
+    }
+
+    #heroCarousel:hover .slider-img {
+        transform: scale(1.08) translateY(-10px);
+    }
+
+    .carousel-indicators [data-bs-target] {
+        background-color: #ff6b81;
+    }
+</style>

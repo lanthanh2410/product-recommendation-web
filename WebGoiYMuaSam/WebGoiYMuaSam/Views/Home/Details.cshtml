@@ -1,0 +1,144 @@
+﻿@model List<WebGoiYMuaSam.Models.RecommendationRule>
+@{
+    ViewData["Title"] = "Chi tiết " + ViewBag.ProductName;
+}
+
+@functions {
+    public string GetImage(string productName)
+    {
+        if (productName == "iPhone") return "iphone.jpg";
+        if (productName == "Google Phone") return "google_phone.jpg";
+        if (productName == "Vareebadd Phone") return "vareebadd.jpg";
+        if (productName == "Apple Airpods Headphones") return "airpods.jpg";
+        if (productName == "Bose SoundSport Headphones") return "bose.jpg";
+        if (productName == "Wired Headphones") return "wired_headphones.jpg";
+        if (productName == "Lightning Charging Cable") return "lightning_cable.jpg";
+        if (productName == "USB-C Charging Cable") return "usbc_cable.jpg";
+        if (productName == "Macbook Pro Laptop") return "macbook.jpg";
+        if (productName == "ThinkPad Laptop") return "thinkpad.jpg";
+        if (productName == "20in Monitor") return "monitor_20.jpg";
+        if (productName == "27in 4K Gaming Monitor") return "monitor_27_4k.jpg";
+        if (productName == "27in FHD Monitor") return "monitor_27_fhd.jpg";
+        if (productName == "34in Ultrawide Monitor") return "monitor_34.jpg";
+        if (productName == "Flatscreen TV") return "tv.jpg";
+        if (productName == "AA Batteries (4-pack)") return "aa_batteries.jpg";
+        if (productName == "AAA Batteries (4-pack)") return "aaa_batteries.jpg";
+        if (productName == "LG Dryer") return "lg_dryer.jpg";
+        if (productName == "LG Washing Machine") return "lg_washer.jpg";
+        return "default.jpg";
+    }
+}
+
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" style="color: #ff6b81; text-decoration: none;">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="#" style="color: #ff6b81; text-decoration: none;">Thiết bị điện tử</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@ViewBag.ProductName</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5 mb-5 bg-white p-4 rounded-4 shadow-sm border border-light">
+        <div class="col-lg-5 text-center">
+            <div class="p-4 rounded-4 shadow-sm" style="background-color: #fafafa; border: 1px solid #f1f2f6;">
+                <img src="~/images/@GetImage(ViewBag.ProductName)" alt="@ViewBag.ProductName" class="img-fluid" style="max-height: 400px; object-fit: contain;" />
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <span class="badge bg-success mb-2 px-3 py-2 rounded-pill"> Còn hàng</span>
+            <h2 class="fw-bold mb-2 text-dark">@ViewBag.ProductName</h2>
+
+            <div class="d-flex align-items-center mb-4">
+                <div class="text-warning me-2">★★★★★</div>
+                <span class="text-muted small">(128 đánh giá) | Đã bán 1.2k</span>
+            </div>
+
+            <div class="p-3 rounded-3 mb-4" style="background-color: #fff0f5; border: 1px solid #ffccd5;">
+                <h3 class="fw-bold mb-0" style="color: #ff6b81;">$@ViewBag.ProductPrice</h3>
+            </div>
+
+            <p class="text-muted mb-4">Sản phẩm công nghệ chính hãng, cam kết chất lượng tuyệt đối. Bảo hành 12 tháng tại các trung tâm ủy quyền toàn quốc. Hỗ trợ đổi trả trong 30 ngày nếu có lỗi từ nhà sản xuất.</p>
+
+            <div class="row mb-4">
+                <div class="col-6">
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2">🚚 <strong>Giao hàng:</strong> Miễn phí toàn quốc</li>
+                        <li class="mb-2">🛡️ <strong>Bảo hành:</strong> 1 năm chính hãng</li>
+                    </ul>
+                </div>
+                <div class="col-6">
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2">📦 <strong>Tình trạng:</strong> Nguyên Seal</li>
+                        <li class="mb-2">🔄 <strong>Đổi trả:</strong> 30 ngày tận nơi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="d-flex gap-3">
+                <button class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-sm flex-grow-1" style="background-color: #ff6b81; border: none;">Thêm vào giỏ hàng</button>
+                <button class="btn btn-outline-secondary btn-lg rounded-circle" style="width: 50px; height: 50px;">♡</button>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="recommendation-section">
+            <div class="d-flex align-items-center mb-4">
+                <h4 class="fw-bold m-0 me-3" style="color: #2d3436;">Khách hàng cũng hay mua kèm:</h4>
+                <div style="flex-grow: 1; height: 1px; background-color: #e9ecef;"></div>
+            </div>
+
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <a asp-action="Details" asp-route-productName="@item.ProductB" class="text-decoration-none h-100 d-block">
+                            <div class="card border-0 shadow-sm p-3 recommendation-item h-100 bg-white">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0 rounded-3 p-2 me-3" style="background: #fafafa; border: 1px solid #f1f2f6; width: 100px; height: 100px;">
+                                        <img src="~/images/@GetImage(item.ProductB)" alt="@item.ProductB" style="width: 100%; height: 100%; object-fit: contain;" />
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1 fw-bold text-dark text-truncate" style="max-width: 150px;">@item.ProductB</h6>
+                                        <span class="badge mb-2" style="background-color: #fff0f5; color: #ff6b81;">Gợi ý</span>
+
+                                        <div class="progress mt-1" style="height: 6px; width: 100%; border-radius: 10px;">
+                                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: @(item.Confidence * 100)%; background-color: #ff6b81;"></div>
+                                        </div>
+                                        <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Độ tin cậy: @Math.Round(item.Confidence * 100, 1)%</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .recommendation-item {
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+        .recommendation-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(255, 107, 129, 0.15) !important;
+            border: 1px solid #ffccd5;
+        }
+
+    .btn-primary:hover {
+        background-color: #ff4757 !important;
+        transform: scale(1.02);
+        transition: 0.2s;
+    }
+</style>

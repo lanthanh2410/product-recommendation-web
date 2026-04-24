@@ -1,0 +1,35 @@
+﻿@model List<WebGoiYMuaSam.Models.RecommendationRule>
+@{
+    ViewData["Title"] = "Thống kê";
+}
+
+<div class="container py-5">
+    <h2 class="fw-bold text-center mb-5" style="color: #ff6b81;">Phân tích quy luật bán chạy</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 shadow p-4 bg-white" style="border-radius: 20px;">
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('myChart');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.Select(m => m.ProductA))),
+            datasets: [{
+                label: 'Chỉ số Lift',
+                data: @Html.Raw(Json.Serialize(Model.Select(m => m.Lift))),
+                backgroundColor: ['#ff6b81', '#ff8fa3', '#ffb3c1', '#ff4766', '#ff99ac'],
+                borderWidth: 1,
+                borderRadius: 10
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>

@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Nhóm 4 KPDL</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            border-bottom: 1px solid #ffe0e6;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.08);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ff6b81 !important;
+            font-size: 1.6rem;
+            letter-spacing: -1px;
+        }
+
+        .nav-search-wrap {
+            flex-grow: 1;
+            max-width: 600px;
+            margin: 0 30px;
+        }
+
+        .nav-search-input {
+            border: 2px solid #ffccd5;
+            border-radius: 50px 0 0 50px;
+            padding-left: 20px;
+        }
+
+            .nav-search-input:focus {
+                border-color: #ff6b81;
+                box-shadow: none;
+            }
+
+        .nav-search-btn {
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            padding: 0 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+            .nav-search-btn:hover {
+                background-color: #ff4766;
+                color: white;
+            }
+
+        .nav-tools {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icon-link {
+            color: #2d3436;
+            font-size: 1.4rem;
+            position: relative;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+            .nav-icon-link:hover {
+                color: #ff6b81;
+            }
+
+        .nav-icon-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: #ff6b81;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50px;
+            border: 2px solid white;
+        }
+
+        .user-acc-text {
+            font-size: 0.85rem;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container-fluid px-lg-5">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index"> Nhom4-DeTai1</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <div class="nav-search-wrap d-none d-lg-block">
+                        <form asp-controller="Home" asp-action="Index" method="get" class="input-group">
+                            <input type="text"
+                                   name="searchString"
+                                   value="@ViewData["CurrentFilter"]"
+                                   class="form-control nav-search-input"
+                                   placeholder="Tìm kiếm sản phẩm tại đây...">
+                            <button type="submit" class="nav-search-btn">Tìm kiếm</button>
+                        </form>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item me-3">
+                            <a class="nav-link fw-bold text-dark" asp-controller="Home" asp-action="Dashboard"> Thống kê</a>
+                        </li>
+
+                        <li class="nav-item nav-tools ms-lg-3">
+                            <a href="#" class="d-flex align-items-center text-decoration-none text-dark me-2">
+                                <i class="bi bi-person-circle fs-4 me-2"></i>
+                                <div class="user-acc-text d-none d-xl-block">
+                                    <small class="text-muted d-block">Xin chào,</small>
+                                    <span class="fw-bold">Đăng nhập</span>
+                                </div>
+                            </a>
+
+                            <a href="#" class="nav-icon-link">
+                                <i class="bi bi-heart"></i>
+                                <span class="nav-icon-badge">0</span>
+                            </a>
+
+                            <a href="#" class="nav-icon-link">
+                                <i class="bi bi-cart3"></i>
+                                <span class="nav-icon-badge">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid p-0">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="mt-5 pt-5 pb-3" style="background-color: #fff0f5; border-top: 1px solid #ffccd5; color: #2d3436;">
+        <div class="container-fluid px-lg-5">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h4 class="fw-bold mb-4" style="color: #ff6b81;">Nhóm 4</h4>
+                    <p class="text-muted mb-4">Hệ thống Gợi ý mua sắm thông minh ứng dụng thuật toán Khai phá dữ liệu FP-Growth.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-muted fs-4"><i class="bi bi-github"></i></a>
+                        <a href="#" class="text-muted fs-4"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-4">HỖ TRỢ</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Trợ giúp</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Chính sách bảo hành</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-4">VỀ CHÚNG TÔI</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Giới thiệu Nhóm 4</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Điều khoản</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-4">THANH TOÁN</h6>
+                    <div class="d-flex gap-2 mb-4">
+                        <span class="badge bg-white text-dark border p-2 shadow-sm small">💳 Visa/Master</span>
+                        <span class="badge bg-white text-dark border p-2 shadow-sm small">🏦 Bank</span>
+                    </div>
+                    <div class="input-group shadow-sm">
+                        <input type="text" class="form-control border-0 small" placeholder="Email...">
+                        <button class="btn text-white fw-bold px-3" style="background-color: #ff6b81;">Gửi</button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="mt-4 mb-4" style="border-color: #ffccd5;">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-muted small mb-0">&copy; 2026 Nhóm 4 KPDL - HUIT.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <span class="text-muted small fw-bold" style="color: #ff6b81;">Version 1.1.0</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
